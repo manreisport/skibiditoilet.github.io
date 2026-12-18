@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VÍNCULO // Sistema de Enlace</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div id="custom-bg"></div>
+<canvas id="stars"></canvas>
+<div class="fx scanlines"></div>
+<div class="fx vignette"></div>
+<div class="fx aurora"></div>
+
+<button id="adminCornerBtn" class="corner-btn" title="Acceso administrador">· ADMIN ·</button>
+
+<div id="app">
+
+  <!-- ============ PORTADA ============ -->
+  <section id="view-menu" class="view active">
+    <div class="brand">
+      <div class="logo-ring"></div>
+      <div class="logo" data-text="VÍNCULO">VÍNCULO</div>
+      <div class="sub">SISTEMA DE ENLACE · v2.0</div>
+    </div>
+
+    <form id="enterForm" class="enter-form">
+      <div class="enter-row">
+        <input id="enterCode" type="text" placeholder="LX-0000"
+               autocomplete="off" spellcheck="false" maxlength="16">
+        <button type="submit" class="btn btn-glow">ACCEDER ▸</button>
+      </div>
+      <div class="msg" id="enterMsg"></div>
+      <div class="hint">▸ INGRESA TU CÓDIGO DE VÍNCULO PARA ACCEDER</div>
+    </form>
+
+    <nav class="options">
+      <button class="opt" data-action="gallery">GALERÍA DE FOTOS</button>
+      <button class="opt" data-action="tune">SINTONÍA</button>
+      <button class="opt" data-action="credits">CRÉDITOS</button>
+    </nav>
+
+    <div class="status"><span class="dot"></span>SEÑAL ESTABLE · ENLACE ACTIVO</div>
+  </section>
+
+  <!-- ============ MENÚ INTERNO DE PAREJA ============ -->
+  <section id="view-couple-menu" class="view">
+    <div class="couple-head">
+      <div class="couple-names" id="cmNames">— & —</div>
+      <div class="couple-code" id="cmCode">CÓDIGO · —</div>
+      <div class="counter" id="cmCounter">—</div>
+    </div>
+    <nav class="options">
+      <button class="opt" data-csection="photos">▸ GALERÍA DE FOTOS</button>
+      <button class="opt" data-csection="dedications">▸ DEDICATORIAS</button>
+      <button class="opt" data-csection="story">▸ NUESTRA HISTORIA</button>
+      <button class="opt" data-csection="tune">▸ SINTONÍA</button>
+      <button class="opt" data-action="home">◂ VOLVER AL INICIO</button>
+    </nav>
+  </section>
+
+  <!-- ============ SECCIÓN INTERNA ============ -->
+  <section id="view-couple-section" class="view">
+    <div class="couple-head" style="margin-bottom:20px">
+      <div class="couple-names small" id="csNames">— & —</div>
+    </div>
+    <div class="couple-body">
+      <div class="btn-row" style="justify-content:flex-start;margin-bottom:18px;margin-top:0">
+        <button class="btn ghost" data-action="couple-back">◂ VOLVER</button>
+      </div>
+      <div id="csContent"></div>
+    </div>
+  </section>
+
+  <!-- ============ ADMIN ============ -->
+  <section id="view-admin" class="view">
+    <div class="admin-wrap panel">
+      <h2>▸ PANEL DE CONTROL · ACCESO MAESTRO</h2>
+
+      <div class="row" style="margin-bottom:16px">
+        <button class="btn" id="newCoupleBtn">+ NUEVO VÍNCULO</button>
+        <button class="btn ghost" data-action="home">◂ SALIR</button>
+      </div>
+
+      <div class="admin-list" id="adminList"></div>
+
+      <form id="coupleForm">
+        <div class="row">
+          <div class="field">
+            <label>CÓDIGO DE VÍNCULO</label>
+            <input id="fCode" type="text" placeholder="LX-0000" maxlength="16" autocomplete="off">
+          </div>
+          <div class="field">
+            <label>FECHA DE INICIO</label>
+            <input id="fSince" type="date">
+          </div>
+        </div>
+        <div class="row">
+          <div class="field">
+            <label>PAREJA · NOMBRE A</label>
+            <input id="fA" type="text" placeholder="Ana" autocomplete="off">
+          </div>
+          <div class="field">
+            <label>PAREJA · NOMBRE B</label>
+            <input id="fB" type="text" placeholder="Luis" autocomplete="off">
+          </div>
+        </div>
+        <div class="field">
+          <label>IMAGEN DE FONDO (URL · opcional por pareja)</label>
+          <input id="fBgUrl" type="text" placeholder="https://..." autocomplete="off">
+        </div>
+        <div class="field">
+          <label>HISTORIA (texto libre)</label>
+          <textarea id="fStory" placeholder="Nos conocimos en..."></textarea>
+        </div>
+
+        <div class="field">
+          <label>FOTOS</label>
+          <div class="photo-count" id="photoCount">0 fotos</div>
+          <div class="photo-grid" id="adminPhotos"></div>
+          <div class="photo-tools">
+            <button type="button" class="btn" id="uploadPhotosBtn">+ SUBIR FOTOS</button>
+            <input id="photoUrl" type="text" placeholder="https://... (pegar URL)">
+            <button type="button" class="btn ghost" id="addUrlPhotoBtn">AÑADIR URL</button>
+          </div>
+          <input type="file" id="photoFile" accept="image/*" multiple hidden>
+        </div>
+
+        <div class="field">
+          <label>DEDICATORIAS · una por línea → De | Mensaje | Fecha</label>
+          <textarea id="fDedications" placeholder="Ana | Gracias por cada día juntos. | 2024-06-14"></textarea>
+        </div>
+
+        <div class="row">
+          <div class="field">
+            <label>SINTONÍA · TÍTULO</label>
+            <input id="fTuneTitle" type="text" placeholder="Nuestra canción" autocomplete="off">
+          </div>
+          <div class="field">
+            <label>SINTONÍA · URL</label>
+            <input id="fTuneUrl" type="text" placeholder="https://..." autocomplete="off">
+          </div>
+        </div>
+
+        <div class="msg" id="adminMsg"></div>
+        <div class="btn-row">
+          <button type="button" class="btn danger" id="deleteCoupleBtn">ELIMINAR</button>
+          <button type="submit" class="btn btn-glow">GUARDAR ▸</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+</div>
+
+<!-- ============ MODAL LOGIN ADMIN ============ -->
+<div class="modal" id="adminGate">
+  <div class="panel modal-panel" style="width:min(420px,92vw)">
+    <h2>▸ AUTORIZACIÓN MAESTRA</h2>
+    <form id="gateForm">
+      <div class="field">
+        <label>USUARIO</label>
+        <input id="gateUser" type="text" autocomplete="off" maxlength="32">
+      </div>
+      <div class="field">
+        <label>CLAVE</label>
+        <input id="gatePass" type="password" autocomplete="off" maxlength="64">
+      </div>
+      <div class="msg" id="gateMsg"></div>
+      <div class="btn-row">
+        <button type="button" class="btn ghost" id="gateCancel">CANCELAR</button>
+        <button type="submit" class="btn btn-glow">DESBLOQUEAR ▸</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ============ LIGHTBOX ============ -->
+<div class="modal" id="lightbox">
+  <img id="lightboxImg" src="" alt="">
+</div>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
